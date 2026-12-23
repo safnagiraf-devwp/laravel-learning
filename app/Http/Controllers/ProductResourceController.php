@@ -49,40 +49,37 @@ class ProductResourceController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Product $product_manager)
     {
-           $product = Product::findOrFail($id);
 
         return view('product-manager-delete', [
-            'product' => $product
+            'product' => $product_manager
         ]);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Product $product_manager)
     {
-         $product = Product::findOrFail($id);
-
         return view('product-manager-edit', [
-            'product' => $product
+            'product' => $product_manager
         ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Product $product_manager)
     {
         $request->validate([
         'name' => 'required',
         'price' => 'required|numeric'
     ]);
 
-    $product = Product::findOrFail($id);
+    // $product = Product::findOrFail($id);
 
-    $product->update([
+    $product_manager->update([
         'name' => $request->name,
         'price' => $request->price
     ]);
@@ -94,10 +91,9 @@ class ProductResourceController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Product $product_manager)
     {
-        $product = Product::findOrFail($id);
-        $product->delete();
+        $product_manager->delete();
 
     return redirect('/product-manager')
         ->with('success', 'Product deleted successfully!');

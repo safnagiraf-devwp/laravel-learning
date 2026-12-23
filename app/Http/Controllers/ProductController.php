@@ -18,10 +18,8 @@ class ProductController extends Controller
 
     return view('product-listing', ['products' => $products]);
 }
-    public function show($id)
+    public function show(Product $product)
 {
-    $product = Product::findOrFail($id);
-
     return view('product-details', ['product' => $product]);
 }
     private function getProducts()

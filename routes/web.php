@@ -74,5 +74,5 @@ Route::get('/enquiry-success', function () {
     return view('enquiry-success');
 });
 Route::get('/products', [ProductController::class, 'index']);
-Route::get('/products/{id}', [ProductController::class, 'show']);
+Route::get('/products/{product}', [ProductController::class, 'show']);
 Route::resource('product-manager', ProductResourceController::class);
