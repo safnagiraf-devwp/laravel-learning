@@ -1,30 +1,29 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\Product;
 
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
+    // public function index()
+    // {
+    //    $products = $this->getProducts();
+    // return view('product-listing', ['products'=>$products]);
+    // }
     public function index()
-    {
-       $products = $this->getProducts();
-    return view('product-listing', ['products'=>$products]);
-    }
-    public function show($id)
-    {
-       
-         $products = $this->getProducts();
-        if(!isset($products[$id -1])){
-                    abort(404);
-                }
-        $index = $id - 1;
-        $product = $products[$index];
-        
-        
+{
+    $products = Product::all();
 
-        return view('product-details' , ['product' => $product]);
-    }
+    return view('product-listing', ['products' => $products]);
+}
+    public function show($id)
+{
+    $product = Product::findOrFail($id);
+
+    return view('product-details', ['product' => $product]);
+}
     private function getProducts()
     {
         return [

@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\Product;
 
 use Illuminate\Http\Request;
 
@@ -11,7 +12,11 @@ class ProductResourceController extends Controller
      */
     public function index()
     {
-        return 'Product Resource Controller - Index Method';
+         $products = Product::all();
+
+        return view('product-manager-list', [
+            'products' => $products
+        ]);
     }
 
     /**
@@ -19,7 +24,7 @@ class ProductResourceController extends Controller
      */
     public function create()
     {
-        return 'Display Add Product Form';
+        return view('product-create');
     }
 
     /**
@@ -27,7 +32,18 @@ class ProductResourceController extends Controller
      */
     public function store(Request $request)
     {
-        return 'Store New Product';
+            $request->validate([
+            'name' => 'required',
+            'price' => 'required|numeric'
+        ]);
+
+        Product::create([
+            'name' => $request->name,
+            'price' => $request->price
+        ]);
+
+        return redirect('/product-manager')
+        ->with('success', 'Product added successfully!');
     }
 
     /**
@@ -35,7 +51,11 @@ class ProductResourceController extends Controller
      */
     public function show(string $id)
     {
-          return view('product-manager-delete', ['id' => $id]);
+           $product = Product::findOrFail($id);
+
+        return view('product-manager-delete', [
+            'product' => $product
+        ]);
     }
 
     /**
@@ -43,7 +63,11 @@ class ProductResourceController extends Controller
      */
     public function edit(string $id)
     {
-         return view('product-manager-edit', ['id'=>$id]);
+         $product = Product::findOrFail($id);
+
+        return view('product-manager-edit', [
+            'product' => $product
+        ]);
     }
 
     /**
@@ -51,9 +75,20 @@ class ProductResourceController extends Controller
      */
     public function update(Request $request, string $id)
     {
-       $name = $request->input('name');
-       $price = $request->input('price');
-       return 'Product ID ='.$id. ' | name =' .$name. ' | price =' .$price;
+        $request->validate([
+        'name' => 'required',
+        'price' => 'required|numeric'
+    ]);
+
+    $product = Product::findOrFail($id);
+
+    $product->update([
+        'name' => $request->name,
+        'price' => $request->price
+    ]);
+
+    return redirect('/product-manager')
+        ->with('success', 'Product updated successfully!');
     }
 
     /**
@@ -61,6 +96,12 @@ class ProductResourceController extends Controller
      */
     public function destroy(string $id)
     {
-        return 'Deleting Product ID: ' . $id;
+        $product = Product::findOrFail($id);
+        $product->delete();
+
+    return redirect('/product-manager')
+        ->with('success', 'Product deleted successfully!');
+
+        
     }
 }
